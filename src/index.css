@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-tajawal: 'Tajawal', sans-serif;
+    --font-cairo: 'Cairo', sans-serif;
+    --background: #050505;
+    --foreground: #e0e0e0;
+    --accent-primary: #dc2626;
+  }
+
+  /* Themes */
+  [data-theme="midnight-blue"] {
+    --background: #040914;
+    --foreground: #e2e8f0;
+    --accent-primary: #2563eb;
+  }
+  [data-theme="emerald-obsidian"] {
+    --background: #020f0a;
+    --foreground: #ecfdf5;
+    --accent-primary: #059669;
+  }
+  [data-theme="deep-purple"] {
+    --background: #090414;
+    --foreground: #f3e8ff;
+    --accent-primary: #7c3aed;
+  }
+  [data-theme="pure-black"] {
+    --background: #000000;
+    --foreground: #ffffff;
+    --accent-primary: #e11d48;
+  }
+
+  body {
+    font-family: var(--font-tajawal);
+    background-color: var(--background);
+    color: var(--foreground);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-cairo);
+  }
+}
+
+/* Atmospheric Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* TV Mode Focus & Remote Navigation Styles */
+.tv-mode *:focus-visible,
+.tv-focused {
+  outline: 3px solid var(--accent-primary) !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 25px rgba(220, 38, 38, 0.6) !important;
+  transform: scale(1.04);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), outline 0.2s ease;
+  z-index: 30;
+}
+
+/* Hide native video controls if required */
+video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+/* Shimmer animation for Skeleton */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.animate-shimmer::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.04) 20%,
+    rgba(255, 255, 255, 0.08) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmer 2s infinite;
+  content: '';
+}

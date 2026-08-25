@@ -1,0 +1,8 @@
+{
+  "name": "برايم بوكس | Prime Box",
+  "description": "منصة ترفيهية متكاملة لمشاهدة الأفلام، المسلسلات، ومباريات اليوم المباشرة مع مشغل فيديو وسيرفرات متعددة ودعم كامل للشاشات الذكية والتلفاز.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
